@@ -1,0 +1,10 @@
+android {
+    compileSdkVersion 34
+    // ... other configs
+    
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 34
+        // ... other configs
+    }
+}

@@ -1,0 +1,45 @@
+name: yuva_ai
+description: Reality-Based Career Intelligence Platform for Indian Students
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  provider: ^6.1.2
+  
+  # Charts & Visualizations
+  fl_chart: ^0.68.0
+  
+  # Animations
+  animate_do: ^3.3.4
+  
+  # Local Storage
+  shared_preferences: ^2.3.2
+  
+  # Notifications
+  flutter_local_notifications: ^17.2.3
+  
+  # UI Components
+  google_fonts: ^6.2.1
+  lottie: ^3.1.2
+  percent_indicator: ^4.2.3
+  intl: ^0.19.0
+  
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lottie/
