@@ -3,7 +3,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'onboarding_data.dart';
 import '../auth/auth_screen.dart';
-import '../../services/local_storage_service.dart';
+import '../../services/service_locator.dart';
 import '../../theme/app_theme.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -25,7 +25,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _goToAuth() async {
-    await LocalStorageService().setOnboardingSeen(true);
+    await ServiceLocator.localStorage.setOnboardingSeen(true);
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
@@ -51,7 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    onboardingPages[_currentPage].accentColor.withOpacity(0.15),
+                    onboardingPages[_currentPage].accentColor.withValues(alpha: 0.15),
                     Colors.transparent,
                   ],
                 ),
@@ -110,7 +110,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         borderRadius: BorderRadius.circular(4),
                         color: _currentPage == i
                             ? onboardingPages[_currentPage].accentColor
-                            : Colors.white.withOpacity(0.2),
+                            : Colors.white.withValues(alpha: 0.2),
                       ),
                     ),
                   ),
@@ -135,7 +135,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               side: BorderSide(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
@@ -169,7 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   onboardingPages[_currentPage].accentColor,
                                   onboardingPages[_currentPage]
                                       .accentColor
-                                      .withOpacity(0.7),
+                                      .withValues(alpha: 0.7),
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(14),
@@ -177,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 BoxShadow(
                                   color: onboardingPages[_currentPage]
                                       .accentColor
-                                      .withOpacity(0.4),
+                                      .withValues(alpha: 0.4),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 )
@@ -230,10 +230,10 @@ class OnboardingPageWidget extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: page.accentColor.withOpacity(0.15),
+                color: page.accentColor.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: page.accentColor.withOpacity(0.4),
+                  color: page.accentColor.withValues(alpha: 0.4),
                 ),
               ),
               child: Text(
@@ -295,10 +295,10 @@ class OnboardingPageWidget extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: page.accentColor.withOpacity(0.08),
+                      color: page.accentColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: page.accentColor.withOpacity(0.2),
+                        color: page.accentColor.withValues(alpha: 0.2),
                       ),
                     ),
                     child: Column(
@@ -327,10 +327,10 @@ class OnboardingPageWidget extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: page.accentColor.withOpacity(0.08),
+                      color: page.accentColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: page.accentColor.withOpacity(0.2),
+                        color: page.accentColor.withValues(alpha: 0.2),
                       ),
                     ),
                     child: Column(
@@ -365,7 +365,7 @@ class OnboardingPageWidget extends StatelessWidget {
             child: Text(
               page.description,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.65),
+                color: Colors.white.withValues(alpha: 0.65),
                 fontSize: 13,
                 height: 1.7,
               ),
@@ -398,7 +398,7 @@ class OnboardingPageWidget extends StatelessWidget {
                             child: Text(
                               point,
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                                 fontSize: 13,
                                 height: 1.4,
                               ),
@@ -436,10 +436,10 @@ class OnboardingPageWidget extends StatelessWidget {
       height: 200,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
         ),
       ),
       child: Column(
@@ -520,7 +520,7 @@ class OnboardingPageWidget extends StatelessWidget {
                     dotData: FlDotData(show: false),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: const Color(0xFFF87171).withOpacity(0.1),
+                      color: const Color(0xFFF87171).withValues(alpha: 0.1),
                     ),
                   ),
                 ],
@@ -573,10 +573,10 @@ class OnboardingPageWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
         ),
       ),
       child: Column(
@@ -614,7 +614,7 @@ class OnboardingPageWidget extends StatelessWidget {
                         Container(
                           height: 20,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.05),
+                            color: Colors.white.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -623,7 +623,7 @@ class OnboardingPageWidget extends StatelessWidget {
                           child: Container(
                             height: 20,
                             decoration: BoxDecoration(
-                              color: (item['color'] as Color).withOpacity(0.7),
+                              color: (item['color'] as Color).withValues(alpha: 0.7),
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -658,13 +658,13 @@ class OnboardingPageWidget extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF6366F1).withOpacity(0.15),
-            const Color(0xFF22D3EE).withOpacity(0.08),
+            const Color(0xFF6366F1).withValues(alpha: 0.15),
+            const Color(0xFF22D3EE).withValues(alpha: 0.08),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF6366F1).withOpacity(0.3),
+          color: const Color(0xFF6366F1).withValues(alpha: 0.3),
         ),
       ),
       child: Column(
@@ -685,7 +685,7 @@ class OnboardingPageWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Divider(color: Colors.white.withOpacity(0.08)),
+          Divider(color: Colors.white.withValues(alpha: 0.08)),
           const SizedBox(height: 8),
           _insightRow(
             skillName: 'React',
@@ -697,7 +697,7 @@ class OnboardingPageWidget extends StatelessWidget {
             actionColor: AppTheme.warning,
           ),
           const SizedBox(height: 8),
-          Divider(color: Colors.white.withOpacity(0.08)),
+          Divider(color: Colors.white.withValues(alpha: 0.08)),
           const SizedBox(height: 8),
           _insightRow(
             skillName: 'Python',
@@ -745,7 +745,7 @@ class OnboardingPageWidget extends StatelessWidget {
             ),
           ],
         ),
-        Icon(Icons.arrow_forward, color: Colors.white.withOpacity(0.3), size: 14),
+        Icon(Icons.arrow_forward, color: Colors.white.withValues(alpha: 0.3), size: 14),
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [

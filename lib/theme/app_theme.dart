@@ -19,7 +19,6 @@ class AppTheme {
         scaffoldBackgroundColor: bgColor,
         fontFamily: GoogleFonts.inter().fontFamily,
         colorScheme: ColorScheme.dark(
-          background: bgColor,
           surface: surfaceColor,
           primary: primary,
           secondary: secondary,
@@ -46,15 +45,15 @@ class AppTheme {
 
   // Glassmorphism Card Decoration
   static BoxDecoration get glassCard => BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: primary.withOpacity(0.08),
+            color: primary.withValues(alpha: 0.08),
             blurRadius: 24,
             spreadRadius: 0,
           ),
@@ -67,7 +66,7 @@ class AppTheme {
     Color? backgroundColor,
   }) =>
       BoxDecoration(
-        color: backgroundColor ?? Colors.white.withOpacity(0.05),
+        color: backgroundColor ?? Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           width: 1.5,
@@ -75,7 +74,7 @@ class AppTheme {
         ),
         boxShadow: [
           BoxShadow(
-            color: (gradientColors?.first ?? primary).withOpacity(0.2),
+            color: (gradientColors?.first ?? primary).withValues(alpha: 0.2),
             blurRadius: 20,
             spreadRadius: 0,
           ),

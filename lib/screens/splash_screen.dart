@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import '../theme/app_theme.dart';
-import '../services/local_storage_service.dart';
+import '../services/service_locator.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'auth/auth_screen.dart';
 import 'aptitude/aptitude_test_screen.dart';
@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
 
-    final storage = LocalStorageService();
+    final storage = ServiceLocator.localStorage;
     final onboardingSeen = await storage.isOnboardingSeen();
     final user = await storage.getUser();
     final aptDone = await storage.isAptitudeDone();
@@ -76,7 +76,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppTheme.primary.withOpacity(0.3),
+                    AppTheme.primary.withValues(alpha: 0.3),
                     Colors.transparent,
                   ],
                 ),
@@ -93,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppTheme.secondary.withOpacity(0.2),
+                    AppTheme.secondary.withValues(alpha: 0.2),
                     Colors.transparent,
                   ],
                 ),
@@ -119,7 +119,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.primary.withOpacity(0.5),
+                          color: AppTheme.primary.withValues(alpha: 0.5),
                           blurRadius: 30,
                           spreadRadius: 5,
                         ),
@@ -174,7 +174,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   child: SizedBox(
                     width: 200,
                     child: LinearProgressIndicator(
-                      backgroundColor: Colors.white.withOpacity(0.1),
+                      backgroundColor: Colors.white.withValues(alpha: 0.1),
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         AppTheme.primary,
                       ),

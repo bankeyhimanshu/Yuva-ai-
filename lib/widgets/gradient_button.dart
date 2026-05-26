@@ -30,7 +30,7 @@ class GradientButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: (gradientColors?.first ?? AppTheme.primary).withOpacity(0.4),
+              color: (gradientColors?.first ?? AppTheme.primary).withValues(alpha: 0.4),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),

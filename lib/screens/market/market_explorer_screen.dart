@@ -39,7 +39,7 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -48,7 +48,7 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: _getStatusColor(job.status).withOpacity(0.2),
+                  color: _getStatusColor(job.status).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: _getStatusColor(job.status)),
                 ),
@@ -100,7 +100,7 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
               Text(
                 job.whyOpportunity,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withValues(alpha: 0.8),
                   fontSize: 14,
                   height: 1.6,
                 ),
@@ -122,9 +122,9 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppTheme.primary.withOpacity(0.15),
+                      color: AppTheme.primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppTheme.primary.withOpacity(0.3)),
+                      border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
                     ),
                     child: Text(
                       skill,
@@ -143,12 +143,12 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppTheme.primary.withOpacity(0.15),
-                      AppTheme.secondary.withOpacity(0.08),
+                      AppTheme.primary.withValues(alpha: 0.15),
+                      AppTheme.secondary.withValues(alpha: 0.08),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.primary.withOpacity(0.3)),
+                  border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
@@ -305,7 +305,7 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: _getStatusColor(job.status).withOpacity(0.15),
+                                  color: _getStatusColor(job.status).withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -418,10 +418,10 @@ class _MarketExplorerScreenState extends State<MarketExplorerScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primary : Colors.white.withOpacity(0.05),
+          color: isSelected ? AppTheme.primary : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppTheme.primary : Colors.white.withOpacity(0.1),
+            color: isSelected ? AppTheme.primary : Colors.white.withValues(alpha: 0.1),
           ),
         ),
         child: Text(

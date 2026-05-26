@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
-import '../services/local_storage_service.dart';
-
+import '../services/service_locator.dart';
 class UserProvider extends ChangeNotifier {
   UserModel? _user;
   bool _isLoggedIn = false;
@@ -16,8 +15,10 @@ class UserProvider extends ChangeNotifier {
   Future<void> init() async {
     _isLoading = true;
     notifyListeners();
-    _user = await LocalStorageService().getUser();
+
+    _user = await ServiceLocator.localStorage.getUser();
     _isLoggedIn = _user != null;
+
     _isLoading = false;
     notifyListeners();
   }
@@ -48,7 +49,8 @@ class UserProvider extends ChangeNotifier {
         aptitudeScores: {},
         createdAt: DateTime.now(),
       );
-      await LocalStorageService().saveUser(user);
+
+      await ServiceLocator.localStorage.saveUser(user);
       _user = user;
       _isLoggedIn = true;
       _isLoading = false;
@@ -68,7 +70,7 @@ class UserProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final saved = await LocalStorageService().getUser();
+      final saved = await ServiceLocator.localStorage.getUser();
       if (saved == null) {
         _errorMessage = 'Email registered nahi hai';
         _isLoading = false;
@@ -87,6 +89,7 @@ class UserProvider extends ChangeNotifier {
         notifyListeners();
         return false;
       }
+
       _user = saved;
       _isLoggedIn = true;
       _isLoading = false;
@@ -102,18 +105,20 @@ class UserProvider extends ChangeNotifier {
 
   Future<void> markAptitudeDone(Map<String, dynamic> scores) async {
     if (_user == null) return;
+
     final updated = _user!.copyWith(
       aptitudeCompleted: true,
       aptitudeScores: scores,
     );
-    await LocalStorageService().saveUser(updated);
+
+    await ServiceLocator.localStorage.saveUser(updated);
     _user = updated;
-    await LocalStorageService().setAptitudeDone(true);
+    await ServiceLocator.localStorage.setAptitudeDone(true);
     notifyListeners();
   }
 
   Future<void> logout() async {
-    await LocalStorageService().clearAll();
+    await ServiceLocator.localStorage.clearAll();
     _user = null;
     _isLoggedIn = false;
     notifyListeners();

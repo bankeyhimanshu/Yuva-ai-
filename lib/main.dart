@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
+import 'services/service_locator.dart';           // ← Service Locator
 import 'theme/app_theme.dart';
 import 'providers/user_provider.dart';
 import 'providers/skill_provider.dart';
@@ -10,6 +12,9 @@ import 'screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Service Locator (LocalStorage)
+  await ServiceLocator.init();        // ← Added this
 
   // Initialize notifications
   await NotificationService().init();

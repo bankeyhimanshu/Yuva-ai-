@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-import 'package:fl_chart/fl_chart.dart';
 import '../../theme/app_theme.dart';
 import '../../providers/user_provider.dart';
 import '../../providers/skill_provider.dart';
@@ -102,7 +101,7 @@ class DashboardScreen extends StatelessWidget {
                             : overallScore >= 50
                                 ? AppTheme.warning
                                 : AppTheme.danger,
-                        backgroundColor: Colors.white.withOpacity(0.1),
+                        backgroundColor: Colors.white.withValues(alpha: 0.1),
                         circularStrokeCap: CircularStrokeCap.round,
                       ),
                       const SizedBox(width: 20),
@@ -136,10 +135,10 @@ class DashboardScreen extends StatelessWidget {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.danger.withOpacity(0.15),
+                                  color: AppTheme.danger.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: AppTheme.danger.withOpacity(0.3),
+                                    color: AppTheme.danger.withValues(alpha: 0.3),
                                   ),
                                 ),
                                 child: Text(
@@ -170,13 +169,13 @@ class DashboardScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          AppTheme.danger.withOpacity(0.15),
-                          AppTheme.warning.withOpacity(0.08),
+                          AppTheme.danger.withValues(alpha: 0.15),
+                          AppTheme.warning.withValues(alpha: 0.08),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: AppTheme.danger.withOpacity(0.3),
+                        color: AppTheme.danger.withValues(alpha: 0.3),
                       ),
                     ),
                     child: Column(
@@ -273,7 +272,7 @@ class DashboardScreen extends StatelessWidget {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.primary.withOpacity(0.15),
+                                    color: AppTheme.primary.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
@@ -291,7 +290,7 @@ class DashboardScreen extends StatelessWidget {
                                   child: Text(
                                     entry.value,
                                     style: TextStyle(
-                                      color: Colors.white.withOpacity(0.9),
+                                      color: Colors.white.withValues(alpha: 0.9),
                                       fontSize: 13,
                                     ),
                                   ),
@@ -361,7 +360,7 @@ class DashboardScreen extends StatelessWidget {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.success.withOpacity(0.15),
+                                    color: AppTheme.success.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(

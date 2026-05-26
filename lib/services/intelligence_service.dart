@@ -39,8 +39,7 @@ class IntelligenceService {
               s.toLowerCase().contains(skill.name.toLowerCase())))
           .toList();
 
-      if (relatedJobs.isEmpty) {
-        // No market data available - still warn about decay
+            if (relatedJobs.isEmpty) {
         if (currentRetention < 50) {
           insights.add(InsightModel(
             skillName: skill.name,
@@ -48,7 +47,7 @@ class IntelligenceService {
             skillType: skill.type,
             marketStatus: 'unknown',
             action: 'PRACTICE',
-            pivotRole: null,
+            pivotRole: 'No pivot available',           // ← Fixed
             pivotRatio: 0,
             message: '${skill.name} ${currentRetention.toStringAsFixed(0)}% '
                 'par hai. ${_getDecayWarning(currentRetention, futureRetention)}',

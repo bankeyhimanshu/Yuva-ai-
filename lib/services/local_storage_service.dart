@@ -1,110 +1,72 @@
-import '../models/skill_model.dart';
-import '../models/market_model.dart';
-import '../models/insight_model.dart';
-import 'decay_service.dart';
-import 'arbitrage_service.dart';
+// lib/services/local_storage_service.dart
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/user_model.dart';     // ← Use UserModel
 
-class IntelligenceService {
-  final DecayService _decay = DecayService();
-  final ArbitrageService _arb = ArbitrageService();
+class LocalStorageService {
+  final SharedPreferences _prefs;
 
-  List<InsightModel> generateInsights(
-    List<SkillModel> skills,
-    List<MarketData> marketData,
-  ) {
-    final List<InsightModel> insights = [];
+  LocalStorageService(this._prefs);
 
-    for (final skill in skills) {
-      if (skill.currentRetention >= 50) continue;
+  static const String _userKey = 'user';
+  static const String _aptitudeDoneKey = 'aptitude_done';
+  static const String _onboardingSeenKey = 'onboarding_seen';
+  static const String _skillsKey = 'skills';
 
-      final relatedJobs = marketData
-          .where((j) => j.requiredSkills.any((s) =>
-              s.toLowerCase().contains(skill.name.toLowerCase())))
-          .toList();
-
-      if (relatedJobs.isEmpty) continue;
-
-      final primaryJob =
-          relatedJobs.reduce((a, b) => a.ratio > b.ratio ? a : b);
-
-      if (primaryJob.ratio < 1.0) {
-        // PIVOT — market bad hai
-        final pivotJob = _arb.getBestPivot(skill.name, marketData);
-        if (pivotJob != null) {
-          insights.add(InsightModel(
-            skillName: skill.name,
-            retention: skill.currentRetention,
-            skillType: skill.type,
-            marketStatus: 'bad',
-            action: 'PIVOT',
-            pivotRole: pivotJob.role,
-            pivotRatio: pivotJob.ratio,
-            message: '${skill.name} rust bhi ho rahi hai '
-                'aur market bhi dead hai. '
-                '${pivotJob.role} try karo — '
-                '${pivotJob.ratio.toStringAsFixed(1)}x more opportunity.',
-            timeROI: _calculateTimeROI(pivotJob),
-          ));
-        }
-      } else {
-        // REVIVE — market good hai
-        insights.add(InsightModel(
-          skillName: skill.name,
-          retention: skill.currentRetention,
-          skillType: skill.type,
-          marketStatus: 'good',
-          action: 'REVIVE',
-          pivotRole: primaryJob.role,
-          pivotRatio: primaryJob.ratio,
-          message: '${skill.name} revive karna worth it hai! '
-              '${primaryJob.openings} jobs waiting hain. '
-              'Aaj 20 min practice karo.',
-          timeROI: _calculateTimeROI(primaryJob),
-        ));
-      }
+  // ================== USER ==================
+  Future<UserModel?> getUser() async {
+    final String? userJson = _prefs.getString(_userKey);
+    if (userJson == null) return null;
+    try {
+      return UserModel.fromJson(jsonDecode(userJson));
+    } catch (e) {
+      return null;
     }
-    return insights;
   }
 
-  String _calculateTimeROI(MarketData job) {
-    if (job.ratio >= 5) {
-      return '${job.timeToLearn} → 60%+ job probability 🔥';
-    }
-    if (job.ratio >= 3) {
-      return '${job.timeToLearn} → 40-60% job probability ✅';
-    }
-    if (job.ratio >= 1) {
-      return '${job.timeToLearn} → 20-40% job probability ⚠️';
-    }
-    return 'Time lagana worth it nahi ❌';
+  Future<void> saveUser(UserModel user) async {
+    final String userJson = jsonEncode(user.toJson());
+    await _prefs.setString(_userKey, userJson);
   }
 
-  Map<String, String> generateWeeklyPlan(List<SkillModel> skills) {
-    final days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-    final sorted = [...skills]
-      ..sort((a, b) => a.currentRetention.compareTo(b.currentRetention));
-
-    if (sorted.isEmpty) {
-      return Map.fromEntries(
-        days.map((day) => MapEntry(day, 'No skills added yet')),
-      );
-    }
-
-    return Map.fromEntries(
-      days.asMap().entries.map((e) {
-        final skill = sorted[e.key % sorted.length];
-        return MapEntry(
-          e.value,
-          '${skill.name} — ${_getTimeNeeded(skill.currentRetention)}',
-        );
-      }),
-    );
+  // ================== APTITUDE ==================
+  Future<bool> isAptitudeDone() async {
+    return _prefs.getBool(_aptitudeDoneKey) ?? false;
   }
 
-  String _getTimeNeeded(double retention) {
-    if (retention < 20) return '45 min practice';
-    if (retention < 40) return '30 min practice';
-    if (retention < 60) return '20 min practice';
-    return '15 min review';
+  Future<void> setAptitudeDone(bool value) async {
+    await _prefs.setBool(_aptitudeDoneKey, value);
+  }
+
+  // ================== ONBOARDING ==================
+  Future<bool> isOnboardingSeen() async {
+    return _prefs.getBool(_onboardingSeenKey) ?? false;
+  }
+
+  Future<void> setOnboardingSeen(bool value) async {
+    await _prefs.setBool(_onboardingSeenKey, value);
+  }
+
+  // ================== SKILLS ==================
+  Future<List<dynamic>> loadSkills() async {
+    final String? skillsJson = _prefs.getString(_skillsKey);
+    if (skillsJson == null) return [];
+    try {
+      return jsonDecode(skillsJson) as List<dynamic>;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<void> saveSkills(List<dynamic> skills) async {
+    await _prefs.setString(_skillsKey, jsonEncode(skills));
+  }
+
+  Future<void> clearSkills() async {
+    await _prefs.remove(_skillsKey);
+  }
+
+  Future<void> clearAll() async {
+    await _prefs.clear();
   }
 }

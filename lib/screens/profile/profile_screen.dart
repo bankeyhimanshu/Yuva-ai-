@@ -85,7 +85,7 @@ class ProfileScreen extends StatelessWidget {
                       width: 80,
                       height: 80,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: Colors.white,
@@ -116,7 +116,7 @@ class ProfileScreen extends StatelessWidget {
                     Text(
                       user?.email ?? '',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14,
                       ),
                     ),
@@ -229,7 +229,7 @@ class ProfileScreen extends StatelessWidget {
                       'Reality-Based Career Intelligence Platform for Indian college students. '
                       'Track skill decay with Ebbinghaus algorithm and discover blue ocean career opportunities.',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 13,
                         height: 1.6,
                       ),
@@ -256,10 +256,10 @@ class ProfileScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppTheme.danger.withOpacity(0.1),
+                  color: AppTheme.danger.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: AppTheme.danger.withOpacity(0.3),
+                    color: AppTheme.danger.withValues(alpha: 0.3),
                   ),
                 ),
                 child: Column(
@@ -283,7 +283,7 @@ class ProfileScreen extends StatelessWidget {
                     Text(
                       'Logging out will keep your data safe. You can login anytime.',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 13,
                       ),
                     ),

@@ -41,7 +41,7 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
                   labelText: 'Skill Name',
                   labelStyle: TextStyle(color: AppTheme.textMuted),
                   enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
                   ),
                   focusedBorder: const OutlineInputBorder(
                     borderSide: BorderSide(color: AppTheme.primary),
@@ -50,14 +50,14 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: selectedType,
+                initialValue: selectedType,
                 dropdownColor: AppTheme.cardColor,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   labelText: 'Type',
                   labelStyle: TextStyle(color: AppTheme.textMuted),
                   enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
                   ),
                 ),
                 items: const [
@@ -181,12 +181,12 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
                       decoration: BoxDecoration(
                         color: selectedScore == score
                             ? AppTheme.primary
-                            : Colors.white.withOpacity(0.1),
+                            : Colors.white.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: selectedScore == score
                               ? AppTheme.primary
-                              : Colors.white.withOpacity(0.2),
+                              : Colors.white.withValues(alpha: 0.2),
                         ),
                       ),
                       child: Center(
@@ -257,7 +257,7 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -365,7 +365,7 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
                         dotData: FlDotData(show: false),
                         belowBarData: BarAreaData(
                           show: true,
-                          color: _decay.getColor(skill.currentRetention).withOpacity(0.2),
+                          color: _decay.getColor(skill.currentRetention).withValues(alpha: 0.2),
                         ),
                       ),
                     ],
@@ -495,7 +495,7 @@ class _SkillTrackerScreenState extends State<SkillTrackerScreen> {
                             width: 50,
                             height: 50,
                             decoration: BoxDecoration(
-                              color: _decay.getColor(skill.currentRetention).withOpacity(0.2),
+                              color: _decay.getColor(skill.currentRetention).withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Center(

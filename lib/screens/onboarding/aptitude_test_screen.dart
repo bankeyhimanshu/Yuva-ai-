@@ -146,7 +146,7 @@ class _AptitudeTestScreenState extends State<AptitudeTestScreen> {
                   const SizedBox(height: 8),
                   LinearProgressIndicator(
                     value: (_currentStep + 1) / _skillCategories.length,
-                    backgroundColor: Colors.white.withOpacity(0.1),
+                    backgroundColor: Colors.white.withValues(alpha: 0.1),
                     valueColor: const AlwaysStoppedAnimation(AppTheme.primary),
                   ),
                 ],
@@ -205,13 +205,13 @@ class _AptitudeTestScreenState extends State<AptitudeTestScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? AppTheme.primary.withOpacity(0.2)
-                                  : Colors.white.withOpacity(0.05),
+                                  ? AppTheme.primary.withValues(alpha: 0.2)
+                                  : Colors.white.withValues(alpha: 0.05),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: isSelected
                                     ? AppTheme.primary
-                                    : Colors.white.withOpacity(0.1),
+                                    : Colors.white.withValues(alpha: 0.1),
                                 width: isSelected ? 2 : 1,
                               ),
                             ),
@@ -306,7 +306,7 @@ class _AptitudeTestScreenState extends State<AptitudeTestScreen> {
                                       max: 100,
                                       divisions: 20,
                                       activeColor: AppTheme.primary,
-                                      inactiveColor: Colors.white.withOpacity(0.1),
+                                      inactiveColor: Colors.white.withValues(alpha: 0.1),
                                       onChanged: (val) {
                                         setState(() {
                                           _skillProficiency[skill] = val;
@@ -333,7 +333,7 @@ class _AptitudeTestScreenState extends State<AptitudeTestScreen> {
               color: AppTheme.surfaceColor,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                   blurRadius: 10,
                   offset: const Offset(0, -5),
                 ),
@@ -349,7 +349,7 @@ class _AptitudeTestScreenState extends State<AptitudeTestScreen> {
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
-                        side: BorderSide(color: Colors.white.withOpacity(0.2)),
+                        side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
